@@ -11,7 +11,7 @@
 设计约束
 --------
 1. 只用标准库 + git 命令，不装任何依赖；
-2. 三个数字（858 / 7 / 70）写死在这里，**故意不与 world.json 联动**——
+2. 三个数字（1156 / 7 / 70）写死在这里，**故意不与 world.json 联动**——
    否则源文件被改错时脚本会跟着一起错，失去"独立复现"的意义；
 3. 找不到 git 或网络不通时，如实报「无法验证」，不假装通过；
 4. 输出 PASS / FAIL 表，任何一项不符即非零退出。
@@ -30,16 +30,16 @@ import subprocess
 import sys
 import tempfile
 
-COMMIT = "a08d6ea62b64c717a5f829a7eafa9323494864ad"
-REPO = "https://github.com/zhaoxinghua09-cell/uibc-core"
+COMMIT = "9dfd714be03bbf305ee35906179d78b05ed327e2"
+REPO = "https://github.com/UIBC/uibc-core"
 # 页面写的三个数字（刻意不读 world.json，见文件头第 2 条）
 EXPECT = {
-    "unittest": ("Ran 858 tests", 858),
+    "unittest": ("Ran 1156 tests", 1156),
     "stress": ("Ran 7 tests", 7),
     "cross": ("checks compared: 70", 70),
 }
 CHECKS = [
-    ("unittest", ["-m", "unittest", "discover", "-s", "tests"], EXPECT["unittest"]),
+    ("unittest", ["-m", "unittest", "discover", "-s", "tests", "-p", "test_*.py"], EXPECT["unittest"]),
     ("stress", ["-m", "unittest", "tests.stress_test"], EXPECT["stress"]),
     ("cross_check", ["independent_verifier/cross_check.py"], EXPECT["cross"]),
 ]
@@ -116,10 +116,10 @@ def main():
         if bad:
             print(f"[FAIL] {bad} 项与页面所写不符 —— 页面上的数字在这一版上不成立")
             return 1
-        print("[PASS] 三条命令全部复现，数字与页面一致：858 / 7 / 70")
-        print("       页面还写着「该 commit 的 CI 为绿」，CI 记录（`CI` workflow）：")
-        print("       https://github.com/zhaoxinghua09-cell/uibc-core/actions/runs/44721319224")
-        print("       同一 commit 上另有 `Release lab bundle` workflow 失败，不在本脚本的断言范围内")
+        print("[PASS] 三条命令全部复现，数字与页面一致：1156 / 7 / 70")
+        print("       页面还写着「该 commit 的 CI 为绿」，CI 记录（test matrix workflow）：")
+        print("       https://github.com/UIBC/uibc-core/actions/runs/45397205222")
+        print("       该 commit CI 矩阵 21/21 green；Windows 本机 unittest 有 3 个需 POSIX shell 的子进程非通过，Linux 矩阵绿。")
         return 0
     finally:
         if tmp and not a.keep:
