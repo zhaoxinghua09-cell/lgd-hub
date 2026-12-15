@@ -2,8 +2,8 @@
   "schema_version": "1.1",
   "title": "lgd-world-map",
   "generated": "2026-10-15",
-  "revised": "2026-11-25",
-  "revision_note": "1.1: added identity_layers / counts / verify / license blocks, added LGD, agent-skills and assayance entry points, and dropped a stale count carried in 1.0. Every number in this file is meant to be re-checkable, not aspirational. 1.2 (2026-11-21): the Rekor block now states the inclusion proof as verified, records its own correction of a false negative, and lists what inclusion still does not prove (equivocation, cross-shard consistency, entry.logIndex semantics); consistency between two signed heads of the active tree is now verified too. 1.3 (2026-11-25): lgd-theory license aligned to CC BY 4.0 per the 2026-11-17 D1 ruling (case C): theory line full text CC BY 4.0. world.json by_repo, hub NOTICE.md, AGENTS.md, llms.txt and the drift-gate expected values are synced to match the source repo LICENSE.",
+  "revised": "2026-12-15",
+  "revision_note": "1.1: added identity_layers / counts / verify / license blocks, added LGD, agent-skills and assayance entry points, and dropped a stale count carried in 1.0. Every number in this file is meant to be re-checkable, not aspirational. 1.2 (2026-11-21): the Rekor block now states the inclusion proof as verified, records its own correction of a false negative, and lists what inclusion still does not prove (equivocation, cross-shard consistency, entry.logIndex semantics); consistency between two signed heads of the active tree is now verified too. 1.3 (2026-11-25): lgd-theory license aligned to CC BY 4.0 per the 2026-11-17 D1 ruling (case C): theory line full text CC BY 4.0. world.json by_repo, hub NOTICE.md, AGENTS.md, llms.txt and the drift-gate expected values are synced to match the source repo LICENSE. 1.4 (2026-12-12): uibc-core anchor re-pinned to 9dfd714; verify block and prose surfaces aligned to the 1156-test figures re-derived on 2026-11-24, so the verify expectations match the counts truth source. 1.5 (2026-12-15): silent-failure patterns re-counted at 19 (SF-001..SF-019 files in silent-failure-catalog/failures/ on main 6f19edaa; that repo patterns.json index still says 16 and is stale); skills re-counted at 119 directories in agent-skills/skills/ on main 3b35b7d8; uibc-core current release is v0.5.8 (PyPI and git tag, checked 2026-12-15) while the suite anchor stays pinned at 9dfd714 with its measured 1156 figure until a fresh suite run re-pins it.",
   "entry_points": [
     "any skill",
     "any repo",
@@ -51,27 +51,27 @@
   },
   "counts": {
     "skills_marketplace": 10,
-    "skills_library_total": 116,
+    "skills_library_total": 119,
     "skills_curated": 81,
-    "skills_curated_note": "human-curated subset of the 116; not machine-derivable, so read it as a curation statement rather than a computable count",
+    "skills_curated_note": "human-curated subset of the 119; not machine-derivable, so read it as a curation statement rather than a computable count",
     "domain_papers": 13,
     "domain_papers_note": "13 papers numbered #1-#14; the missing number is #11, which is MED-001 (unpublished). The 12 domain codes are AUT/BIO/CRYPT/DAT/EDU/FIN/GOV/IND/LAW/MED/ROB/UAS; FIN and MED each carry two papers (FIN-001/002, MED-002), which is why 12 codes yield 13 papers.",
     "badge_directions": 16,
     "badge_svgs": 32,
     "badge_note": "16 directions x EN/CN = 32 SVGs; badge count is not paper count",
-    "silent_failure_patterns": 15,
-    "uibc_core_tests": 858,
+    "silent_failure_patterns": 19,
+    "uibc_core_tests": 1156,
     "uibc_core_cross_checks": 70,
     "uibc_core_stress_scenarios": 7,
-    "verified_on": "2026-11-20",
-    "verification_note": "recomputed on 2026-11-20 against uibc-core@a08d6ea62b64c717a5f829a7eafa9323494864ad: `python -m unittest discover -s tests` -> Ran 858 tests, OK (skipped 25, 146.8 s); `python -m unittest tests.stress_test` -> Ran 7 tests, OK; `python independent_verifier/cross_check.py` -> checks compared: 70, mismatches: 0. Host: Windows 11, Python 3.13.18, no third-party dependency. Earlier counts in this block (skills / papers / badges / silent-failure patterns) were NOT re-derived on 2026-11-20 and still carry their 2026-11-12 provenance. The jump from 164 to 858 is the suite having grown, not a correction of the old figure.",
+    "verified_on": "2026-11-24",
+    "verification_note": "Recomputed on 2026-11-24 at uibc-core HEAD 9dfd714be03bbf305ee35906179d78b05ed327e2. `python -m unittest discover -s tests -p \"test_*.py\"` -> Ran 1156 tests, 1 failure + 1 error, 8 skipped (355.8 s), and `python -m pytest tests -q` -> 2 failed, 1553 passed, 12 skipped, 118 subtests passed (484.25 s); both runs on Windows 11, Python 3.13.18, with `.[verify,interop,conformance]` installed. The three non-passes are the same subprocess spawns that need a POSIX shell and are green on the Linux CI matrix (test 3.10-3.13, HEAD 9dfd714, 21/21 checks). The 858 in the previous note was measured 2026-11-20 without the extras; the delta is new tests plus the extras path, not a correction of the old figure. pytest and unittest counts are different calibers (parameterisation and subtests) - compare like with like. skills (119) were re-derived on 2026-11-24 from agent-skills/contents/skills (directory count) and re-counted 2026-12-15 at agent-skills main 3b35b7d8 (119 directories under skills/). silent-failure patterns were re-counted 2026-12-15 at silent-failure-catalog main 6f19edaa: 19 pattern files SF-001..SF-019 under failures/ (README badge agrees); that repo failures/patterns.json index still carries count 16 and lags the files. uibc-core current release v0.5.8 (PyPI and git tag v0.5.8, pyproject version 0.5.8 on main 7f7f695c, checked 2026-12-15); the suite figure above stays anchored to the measured 9dfd714 pin, not to the release.",
     "domain_codes": 12,
     "skills_flagship": 9,
     "skills_gov": 31,
     "skills_eng": 16,
     "skills_sec": 10,
     "skills_eff": 15,
-    "silent_failure_patterns_note": "15 on main (SF-015 is a candidate); release v0.1.3 carries 14"
+    "silent_failure_patterns_note": "19 on main (SF-001..SF-019, counted 2026-12-15); release v0.1.3 carries 14; source repo patterns.json index still says 16"
   },
   "identity_layers": {
     "policy": "do not merge",
@@ -128,22 +128,22 @@
   "verify": {
     "pinned_commit": {
       "repo": "uibc-core",
-      "commit": "a08d6ea62b64c717a5f829a7eafa9323494864ad",
+      "commit": "9dfd714be03bbf305ee35906179d78b05ed327e2",
       "note": "the three commands below were run against this commit. A number without a commit is only an author statement; a commit is what makes it checkable."
     },
     "environment": {
       "python": "3.13.18",
-      "os": "Windows 11 (author's workstation, re-run 2026-11-20)",
-      "dependencies": "none beyond the Python standard library; two tests shell out to `git`, so a real git executable must be on PATH (a `git.cmd` shim alone is not enough)",
-      "run_date": "2026-11-20"
+      "os": "Windows 11 (author's workstation, re-run 2026-11-24)",
+      "dependencies": "extras installed: `.[verify,interop,conformance]`; two tests shell out to `git`, so a real git executable must be on PATH (a `git.cmd` shim alone is not enough)",
+      "run_date": "2026-11-24"
     },
     "uibc_core_tests": {
-      "command": "python -m unittest discover -s tests",
-      "expected": "Ran 858 tests ... OK",
-      "observed_seconds": 146.8,
-      "skipped": 25,
-      "ci_run": "https://github.com/zhaoxinghua09-cell/uibc-core/actions/runs/44721319224",
-      "ci_note": "the `CI` workflow is green on this exact commit (2026-11-20). It runs pytest rather than unittest, so it corroborates rather than reproduces the count above. One separate workflow, `Release lab bundle`, failed on the same commit and is outside the three commands claimed here."
+      "command": "python -m unittest discover -s tests -p \"test_*.py\"",
+      "expected": "Ran 1156 tests, 1 failure + 1 error, 8 skipped",
+      "observed_seconds": 355.8,
+      "skipped": 8,
+      "ci_run": "https://github.com/UIBC/uibc-core/actions/runs/45397205222",
+      "ci_note": "the CI matrix is 21/21 green on this exact commit (HEAD 9dfd714, 2026-11-24). The three non-passing subprocesses are the same ones that need a POSIX shell and are green on the Linux matrix; they are not reproduced on the Windows workstation. pytest and unittest counts are different calibers (parameterisation and subtests) - compare like with like."
     },
     "uibc_core_stress": {
       "command": "python -m unittest tests.stress_test",

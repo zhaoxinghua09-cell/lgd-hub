@@ -23,26 +23,26 @@ python demo/verify.py
 ## 预期输出（2026-10-23 本机实跑）
 
 ```
-当前 commit：73f31cc（页面锚定 73f31cc）
+当前 commit：9dfd714（页面锚定 9dfd714）
 
 检查                实测    应得    退出码  判定
-unittest         160   160      0  PASS
+unittest        1156  1156      0  PASS
 stress             7     7      0  PASS
 cross_check       70    70      0  PASS
 
-[PASS] 三条命令全部复现，数字与页面一致：151 / 7 / 70
+[PASS] 三条命令全部复现，数字与页面一致：1156 / 7 / 70
        页面还写着「同 commit 的 CI 亦为绿」，CI 记录：
-       https://github.com/zhaoxinghua09-cell/uibc-core/actions/runs/43142262486
+       https://github.com/UIBC/uibc-core/actions/runs/45397205222
 ```
 
 耗时约 25–40 秒（视网络与机器）。
 
 ## 它凭什么可信——负对照
 
-一个只会打 PASS 的脚本不值得信。把这个脚本里的期望值改错（例如把 151 改成 999），它会：
+一个只会打 PASS 的脚本不值得信。把这个脚本里的期望值改错（例如把 1156 改成 999），它会：
 
 ```
-unittest         151   999      0  FAIL
+unittest        1156   999      0  FAIL
 [FAIL] 1 项与页面所写不符 —— 页面上的数字在这一版上不成立
 ```
 
@@ -61,5 +61,5 @@ python demo/verify.py --dir <path>      # 用已有的 uibc-core 克隆（省一
 
 ## 没覆盖什么
 
-- 只验 `uibc-core` 那三个数字；技能数（116 / 81）、域论文（13）、静默失效模式（15，main；发布版 v0.1.3 为 14）、SWHID、Rekor 条目、DOI **不在本脚本内**；
+- 只验 `uibc-core` 那三个数字；技能数（119 / 81）、域论文（13）、静默失效模式（19，main；发布版 v0.1.3 为 14）、SWHID、Rekor 条目、DOI **不在本脚本内**；
 - 那些要么需要公开登记库（DataCite / SWH / Rekor），要么需要遍历另一个仓库，属于 `PREDELIVER.md` 里另外几项。

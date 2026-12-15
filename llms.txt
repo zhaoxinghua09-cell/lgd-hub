@@ -18,36 +18,36 @@ GitHub topics `synomosai` and `medxpert` are discoverability labels; they assert
 - [theoriturgy](https://github.com/zhaoxinghua09-cell/theoriturgy): methodology for putting the three laws into practice
 - [uibc-core](https://github.com/zhaoxinghua09-cell/uibc-core): machine-checkable reference implementation (code Apache-2.0; theory text ARR — see that repo's NOTICE.md)
 - [xlgd](https://github.com/zhaoxinghua09-cell/xlgd): extended governance line
-- [silent-failure-catalog](https://github.com/zhaoxinghua09-cell/silent-failure-catalog): 14 named silent-failure patterns (SF-001 … SF-015 on main; SF-015 is a candidate, release v0.1.3 carries 14)
+- [silent-failure-catalog](https://github.com/zhaoxinghua09-cell/silent-failure-catalog): 19 named silent-failure patterns (SF-001 … SF-019 on main, counted 2026-12-15; release v0.1.3 carries 14)
 - [assayance](https://github.com/zhaoxinghua09-cell/assayance): Assayance / 试真法 — falsifiable assurance
 - [LGD](https://github.com/zhaoxinghua09-cell/LGD): contribution entry (Apache-2.0)
 
 ## Skills
 
 - [lgd-skill-marketplace](https://github.com/zhaoxinghua09-cell/lgd-skill-marketplace): marketplace index, 10 skills
-- [agent-skills](https://github.com/zhaoxinghua09-cell/agent-skills): full library, 116 skills
+- [agent-skills](https://github.com/zhaoxinghua09-cell/agent-skills): full library, 119 skills
 - [skill-scorecard](https://github.com/zhaoxinghua09-cell/skill-scorecard): four-angle scoring engine (REG / TRUST / SAFE / MACH)
 
 ## Lists
 
 - [awesome-trusted-agents](https://github.com/zhaoxinghua09-cell/awesome-trusted-agents): scored list, 45 entries / 43 PASS
 
-## Counts (re-checked 2026-10-22 — do not conflate)
+## Counts (skills and silent-failure patterns re-checked 2026-12-15; suite anchored 2026-11-24 — do not conflate)
 
-- skills: 116 in the library · 10 in the marketplace index · 81 in the curated portal selection (9 flagship + 72 listed on the page, itself a curation statement and not computable)
+- skills: 119 in the library · 10 in the marketplace index · 81 in the curated portal selection (9 flagship + 72 listed on the page, itself a curation statement and not computable)
 - domain papers: 13, numbered #1–#14 with #11 unpublished; 12 domain codes
 - badges: 16 directions x EN/CN = 32 SVGs — a self-declared marker set, not ACM or OpenSSF badges
-- silent-failure patterns: 14
-- uibc-core: 858 tests · 7 stress scenarios · 70 spec-conformance cross-checks with 0 mismatches
+- silent-failure patterns: 19
+- uibc-core: 1156 tests · 7 stress scenarios · 70 spec-conformance cross-checks with 0 mismatches
 
 ## Verify it yourself (anchored to a commit, not to a date)
 
-- pinned commit: `uibc-core@a08d6ea62b64c717a5f829a7eafa9323494864ad`
-- environment where the numbers below were reproduced: Python 3.13.18, Windows 11, no third-party dependency (a `git` executable must be on PATH — two tests shell out to `git`, and a PATH that exposes only a `git.cmd` shim makes them error out for reasons that have nothing to do with the code)
-- `python -m unittest discover -s tests` → Ran 858 tests, OK (skipped 25, about 147 s)
+- pinned commit: `uibc-core@9dfd714be03bbf305ee35906179d78b05ed327e2`
+- environment where the numbers below were reproduced: Python 3.13.18, Windows 11, extras `.[verify,interop,conformance]` installed (a `git` executable must be on PATH — two tests shell out to `git`, and a PATH that exposes only a `git.cmd` shim makes them error out for reasons that have nothing to do with the code)
+- `python -m unittest discover -s tests -p "test_*.py"` → Ran 1156 tests, 1 failure + 1 error, 8 skipped (about 355.8 s)
 - `python -m unittest tests.stress_test` → Ran 7 tests, OK (about 35 s)
 - `python independent_verifier/cross_check.py` → checks compared: 70, mismatches: 0 — the script itself calls this "spec determinism", i.e. same-author two-implementation agreement, not third-party reproducibility
-- CI on the same commit: https://github.com/zhaoxinghua09-cell/uibc-core/actions/runs/43142262486 (green; CI runs pytest rather than unittest)
+- CI on the same commit: https://github.com/UIBC/uibc-core/actions/runs/45397205222 (21/21 green; CI runs pytest rather than unittest)
 
 ## Archive and transparency evidence
 
