@@ -51,7 +51,7 @@
 | 1156 项测试真能跑（`9dfd714be03bbf305ee35906179d78b05ed327e2`，2026-11-24 实测） | 单条命令（含 verify/interop/conformance extras） | [uibc-core](https://github.com/UIBC/uibc-core)（代码 Apache-2.0；理论文本 ARR，见该仓 NOTICE.md）· `python -m unittest discover -s tests -p "test_*.py"` |
 | 外部第三方的复跑回执 | 一条命令看得出数字从哪来 | **外部回执 1**（Correctover，2026-11-20T01:44:01Z，Linux/Python 3.12.14）——数字由 [external-runs.json](external-runs.json) 推出，python tools/external_runs_gate.py 判它是否与叙述一致；本仓自己跑的不计入 |
 | 理论全文是否真公开 | 直接读 | [lgd-theory](https://github.com/zhaoxinghua09-cell/lgd-theory) |
-| 16 个静默失效模式（main；SF-001…SF-016，发布版 v0.1.3 收 14）| SF-001…SF-016 逐条有判据 | [silent-failure-catalog](https://github.com/zhaoxinghua09-cell/silent-failure-catalog) |
+| 19 个静默失效模式（main；SF-001…SF-019，发布版 v0.1.3 收 14）| SF-001…SF-019 逐条有判据 | [silent-failure-catalog](https://github.com/zhaoxinghua09-cell/silent-failure-catalog) |
 | 内容是否被第三方存档 | 查归档快照（SWHID） | [SWH: lgd-theory](https://archive.softwareheritage.org/browse/origin/directory/?origin_url=https%3A%2F%2Fgithub.com%2Fzhaoxinghua09-cell%2Flgd-theory%2F) · [SWH: uibc-core](https://archive.softwareheritage.org/browse/origin/directory/?origin_url=https%3A%2F%2Fgithub.com%2Fzhaoxinghua09-cell%2Fuibc-core%2F) |
 | **uibc-core v0.2.1 的 zip** 摘要是否进透明日志 | 查 logIndex 并比对 sha256 `59cc1c91…`；**包含证明 + 树头签名 + 两树头间一致性均于 2026-11-21 验过** | [Rekor `2883389783`](https://search.sigstore.dev/?logIndex=2883389783)（本仓自身没有签名产物，主语不是「本仓发布件」）· 复跑 `python tools/verify_rekor_inclusion.py --log-index 2883389783`（uibc-core） |
 | 各处许可到底是什么 | 逐仓读 LICENSE | 见 [NOTICE.md](NOTICE.md) 的分层许可表（13 个仓逐个核过）——**本生态是分层许可，不是统一开源，也不都是 ARR** |

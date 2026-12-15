@@ -61,5 +61,5 @@ python demo/verify.py --dir <path>      # 用已有的 uibc-core 克隆（省一
 
 ## 没覆盖什么
 
-- 只验 `uibc-core` 那三个数字；技能数（119 / 81）、域论文（13）、静默失效模式（16，main；发布版 v0.1.3 为 14）、SWHID、Rekor 条目、DOI **不在本脚本内**；
+- 只验 `uibc-core` 那三个数字；技能数（119 / 81）、域论文（13）、静默失效模式（19，main；发布版 v0.1.3 为 14）、SWHID、Rekor 条目、DOI **不在本脚本内**；
 - 那些要么需要公开登记库（DataCite / SWH / Rekor），要么需要遍历另一个仓库，属于 `PREDELIVER.md` 里另外几项。
